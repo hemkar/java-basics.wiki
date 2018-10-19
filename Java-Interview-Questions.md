@@ -17,27 +17,27 @@
 
 There are four different ways to create objects in java:
 
-**A. Using new keyword**
+### **A. Using new keyword**
 This is the most common way to create an object in java. Almost 99% of objects are created in this way.
 
 `MyObject object = new MyObject();`
 
-**B. Using Class.forName()**
+### **B. Using Class.forName()**
 If we know the name of the class & if it has a public default constructor we can create an object in this way.
 
 `MyObject object = (MyObject) Class.forName("subin.rnd.MyObject").newInstance();`
 
-**C. Using clone()**
+### **C. Using clone()**
 The clone() can be used to create a copy of an existing object.
 
 `MyObject anotherObject = new MyObject();`
 `MyObject object = (MyObject) anotherObject.clone();`
 
-**D. Using object deserialization**
+### **D. Using object deserialization**
 Object deserialization is nothing but creating an object from its serialized form.
 
 `ObjectInputStream inStream = new ObjectInputStream(anInputStream );`
 `MyObject object = (MyObject) inStream.readObject();`
 
-References:
-[https://stackoverflow.com/questions/95419/what-are-all-the-different-ways-to-create-an-object-in-java](https://stackoverflow.com/questions/95419/what-are-all-the-different-ways-to-create-an-object-in-java)
+**References:**
+* [https://stackoverflow.com/questions/95419/what-are-all-the-different-ways-to-create-an-object-in-java](https://stackoverflow.com/questions/95419/what-are-all-the-different-ways-to-create-an-object-in-java)

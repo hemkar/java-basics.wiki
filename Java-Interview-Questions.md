@@ -46,8 +46,7 @@ Object deserialization is nothing but creating an object from its serialized for
 
 **Nonaccess Member Modifiers**
   * **Final Methods:**
-  The final keyword prevents a method from being overridden in a subclass and is
-often used to enforce the API functionality of a method. It's legal to extend SuperClass if the class isn't marked final, but we can't override the final method of that class.
+  The final keyword prevents a method from being overridden in a subclass and is often used to enforce the API functionality of a method. It's legal to extend SuperClass if the class isn't marked final, but we can't override the final method of that class.
 
   * **Final Arguments:** Method arguments are essentially the same as local variables. This means they can also have the modifier final. 
 ```java
@@ -59,8 +58,7 @@ It is illegal to have even a single abstract method in a class that is not expli
 declared abstract. You can, however, have an abstract class with no abstract methods. Any class that extends an abstract class must implement all abstract methods of the superclass unless the subclass is also abstract. The first concrete subclass of an abstract class must implement all abstract
 methods of the superclass. A method can never, ever, ever be marked as both abstract and final, or both
 abstract and private. The abstract modifier can never be combined with the static modifier.
-  * **Synchronized Methods** : The synchronized keyword indicates that a method can be accessed by only one
-thread at a time. **synchronized** modifier can be applied only to methods—not variables, not classes.a synchronized modifier can be matched with any of the four access control levels.
+  * **Synchronized Methods** : The synchronized keyword indicates that a method can be accessed by only one thread at a time. **synchronized** modifier can be applied only to methods—not variables, not classes.a synchronized modifier can be matched with any of the four access control levels.
   * **Native Methods:** The native modifier indicates that a method is implemented in platform-dependent
-code, often in C.native can be applied only to methods—not classes, not variables, just methods.
-Note that a native method's body must be a semicolon (;) (like abstract methods), indicating that the implementation is omitted.
+code, often in C.native can be applied only to methods—not classes, not variables, just methods. Note that a native method's body must be a semicolon (;) (like abstract methods), indicating that the implementation is omitted.
+  * **Strictfp Methods**: We can apply Strictfp on class level but if we dont want at class level we can mark method as Strictfp.strictfp forces floating points (and any floating-point operations) to adhere to the IEEE 754 standard. With strictfp, you can predict how your floating points will behave regardless of the underlying platform the JVM is running on. A variable can never be declared strictfp.

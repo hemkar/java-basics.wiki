@@ -42,13 +42,20 @@ Object deserialization is nothing but creating an object from its serialized for
 **References:**
 * [https://stackoverflow.com/questions/95419/what-are-all-the-different-ways-to-create-an-object-in-java](https://stackoverflow.com/questions/95419/what-are-all-the-different-ways-to-create-an-object-in-java)
 
-## Diffrent access modifiers Access Modifiers
+## Diffrent access modifiers
+
 **Nonaccess Member Modifiers**
   * **Final Methods:**
   The final keyword prevents a method from being overridden in a subclass and is
 often used to enforce the API functionality of a method. It's legal to extend SuperClass if the class isn't marked final, but we can't override the final method of that class.
 
-  * **Final Arguments:** Method arguments are essentially the same as local variables.This means they can also have the modifier final. 
+  * **Final Arguments:** Method arguments are essentially the same as local variables. This means they can also have the modifier final. 
 ```java
  public Record getRecord(int fileNumber, final int recNumber) {}
 ```
+  * **Abstract Methods:** An abstract method is a method that's been declared (as abstract) but not
+implemented. The abstract method ends with a semicolon instead of curly braces.
+It is illegal to have even a single abstract method in a class that is not explicitly
+declared abstract. You can, however, have an abstract class with no abstract methods.Any class that extends an abstract class must implement all abstract methods of the superclass, unless the subclass is also abstract.The first concrete subclass of an abstract class must implement all abstract
+methods of the superclass.A method can never, ever, ever be marked as both abstract and final, or both
+abstract and private.The abstract modifier can never be combined with the static modifier.

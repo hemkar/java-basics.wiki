@@ -15,7 +15,7 @@
 
 ## **What are all the different ways to create an object in Java?**
 
-There are four different ways to create objects in java:
+There are four different ways to create objects in Java:
 
 ### **1. Using new keyword**
 This is the most common way to create an object in java. Almost 99% of objects are created in this way.
@@ -56,6 +56,8 @@ often used to enforce the API functionality of a method. It's legal to extend Su
   * **Abstract Methods:** An abstract method is a method that's been declared (as abstract) but not
 implemented. The abstract method ends with a semicolon instead of curly braces.
 It is illegal to have even a single abstract method in a class that is not explicitly
-declared abstract. You can, however, have an abstract class with no abstract methods.Any class that extends an abstract class must implement all abstract methods of the superclass, unless the subclass is also abstract.The first concrete subclass of an abstract class must implement all abstract
-methods of the superclass.A method can never, ever, ever be marked as both abstract and final, or both
-abstract and private.The abstract modifier can never be combined with the static modifier.
+declared abstract. You can, however, have an abstract class with no abstract methods. Any class that extends an abstract class must implement all abstract methods of the superclass unless the subclass is also abstract. The first concrete subclass of an abstract class must implement all abstract
+methods of the superclass. A method can never, ever, ever be marked as both abstract and final, or both
+abstract and private. The abstract modifier can never be combined with the static modifier.
+  * **Synchronized Methods** :The synchronized keyword indicates that a method can be accessed by only one
+thread at a time. **synchronized** modifier can be applied only to methods—not variables, not classes.a synchronized modifier can be matched with any of the four access control levels

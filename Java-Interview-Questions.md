@@ -60,4 +60,21 @@ Object deserialization is nothing but creating an object from its serialized for
   * **Synchronized Methods** : The synchronized keyword indicates that a method can be accessed by only one thread at a time. **synchronized** modifier can be applied only to methods—not variables, not classes.a synchronized modifier can be matched with any of the four access control levels.
   * **Native Methods:** The native modifier indicates that a method is implemented in platform-dependent
 code, often in C.native can be applied only to methods—not classes, not variables, just methods. Note that a native method's body must be a semicolon (;) (like abstract methods), indicating that the implementation is omitted.
-  * **Strictfp Methods**: We can apply Strictfp on class level but if we dont want at class level we can mark method as Strictfp.strictfp forces floating points (and any floating-point operations) to adhere to the IEEE 754 standard. With strictfp, you can predict how your floating points will behave regardless of the underlying platform the JVM is running on. A variable can never be declared strictfp.
+  * **Strictfp Methods**: We can apply Strictfp on a class level but if we don't want at class level we can mark method as Strictfp.strictfp forces floating points (and any floating-point operations) to adhere to the IEEE 754 standard. With strictfp, you can predict how your floating points will behave regardless of the underlying platform the JVM is running on. A variable can never be declared strictfp.
+
+## Methods with Variable Argument Lists (var-args)
+* **Basic syntax:** To declare a method using a var-arg parameter, you follow the type with an ellipsis (...), a space, and then the name of the array that will hold the parameters received.
+* **Other parameters:** It's legal to have other parameters in a method that uses a var-arg.
+* **Var-arg limits:** The var-arg must be the last parameter in the method's signature, and you can have only one var-arg in a method.
+**Legal:**
+```java
+void doStuff(int... x) { } // expects from 0 to many ints as parameters
+void doStuff2(char c, int... x) { } // expects first a char, then 0 to many ints
+void doStuff3(Animal... animal) { } // 0 to many Animals
+```
+**Illegal:**
+```java
+void doStuff4(int x...) { } // bad syntax
+void doStuff5(int... x, char... y) { } // too many var-args
+void doStuff6(String... s, byte b) { } // var-arg must be last
+```

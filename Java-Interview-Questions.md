@@ -46,4 +46,9 @@ Object deserialization is nothing but creating an object from its serialized for
 **Nonaccess Member Modifiers**
   * **Final Methods:**
   The final keyword prevents a method from being overridden in a subclass and is
-often used to enforce the API functionality of a method.
+often used to enforce the API functionality of a method. It's legal to extend SuperClass if the class isn't marked final, but we can't override the final method of that class.
+
+  * **Final Arguments:** Method arguments are essentially the same as local variables.This means they can also have the modifier final. 
+```java
+ public Record getRecord(int fileNumber, final int recNumber) {}
+```

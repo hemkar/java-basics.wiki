@@ -44,6 +44,6 @@ Object deserialization is nothing but creating an object from its serialized for
 
 ## Diffrent access modifiers Access Modifiers
 **Nonaccess Member Modifiers**
-  * Final Methods
-  * The final keyword prevents a method from being overridden in a subclass and is
+  * **Final Methods:**
+  The final keyword prevents a method from being overridden in a subclass and is
 often used to enforce the API functionality of a method.

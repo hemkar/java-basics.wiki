@@ -59,5 +59,8 @@ It is illegal to have even a single abstract method in a class that is not expli
 declared abstract. You can, however, have an abstract class with no abstract methods. Any class that extends an abstract class must implement all abstract methods of the superclass unless the subclass is also abstract. The first concrete subclass of an abstract class must implement all abstract
 methods of the superclass. A method can never, ever, ever be marked as both abstract and final, or both
 abstract and private. The abstract modifier can never be combined with the static modifier.
-  * **Synchronized Methods** :The synchronized keyword indicates that a method can be accessed by only one
-thread at a time. **synchronized** modifier can be applied only to methods—not variables, not classes.a synchronized modifier can be matched with any of the four access control levels
+  * **Synchronized Methods** : The synchronized keyword indicates that a method can be accessed by only one
+thread at a time. **synchronized** modifier can be applied only to methods—not variables, not classes.a synchronized modifier can be matched with any of the four access control levels.
+  * **Native Methods:** The native modifier indicates that a method is implemented in platform-dependent
+code, often in C.native can be applied only to methods—not classes, not variables, just methods.
+Note that a native method's body must be a semicolon (;) (like abstract methods), indicating that the implementation is omitted.

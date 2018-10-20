@@ -43,4 +43,7 @@ Object deserialization is nothing but creating an object from its serialized for
 * [https://stackoverflow.com/questions/95419/what-are-all-the-different-ways-to-create-an-object-in-java](https://stackoverflow.com/questions/95419/what-are-all-the-different-ways-to-create-an-object-in-java)
 
 ## Diffrent access modifiers Access Modifiers
-**Nonaccess Member Modifi ers**
+**Nonaccess Member Modifiers**
+  * Final Methods
+  * The final keyword prevents a method from being overridden in a subclass and is
+often used to enforce the API functionality of a method.

@@ -1,0 +1,12 @@
+## Parallel Fork/Join Framework
+The Fork-Join Framework provides a highly specialized ExecutorService.It is used in case we have very big task. EX: Filling up a 100,000,000-element array with randomly generated values.
+When using the Fork-Join Framework, your tasks will be coded to decide how many levels of recursion (how many times to subdivide) are appropriate. You'll want to split things up into enough subtasks that you have enough tasks to keep all of your CPUs utilized.
+Just because you can use Fork-Join to solve a problem doesn't always mean you should.The effort involved in subdividing the problem and assigning those tasks to workers (threads) can sometimes be more than the actual work you want to perform.
+
+* **ForkJoinPool**
+The Fork-Join ExecutorService implementation is java.util.concurrent.ForkJoinPool. You will typically submit a single task to a ForkJoinPool and await its completion. The ForkJoinPool and the task itself work together to divide and conquer the problem. Any problem that can be recursively divided can be solved using Fork-Join.
+
+You can creaye forkJoinpool by :
+```java
+ForkJoinPool fjPool = new ForkJoinPool();
+```

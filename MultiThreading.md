@@ -6,7 +6,7 @@ Just because you can use Fork-Join to solve a problem doesn't always mean you sh
 * **ForkJoinPool**
 The Fork-Join ExecutorService implementation is java.util.concurrent.ForkJoinPool. You will typically submit a single task to a ForkJoinPool and await its completion. The ForkJoinPool and the task itself work together to divide and conquer the problem. Any problem that can be recursively divided can be solved using Fork-Join.
 
-You can creaye forkJoinpool by :
+You can create forkJoinpool by :
 ```java
 ForkJoinPool fjPool = new ForkJoinPool();
 ```

@@ -45,3 +45,45 @@ After calling join() below things can happen.
   * The task you call join() on might already be done. Remember you are calling join() on a task that already had fork() called. The task might have been stolen and completed by another thread. In this case, calling join() just verifies the task is complete and you can continue on.
   * The task you call join() on might be in the middle of being processed. Another thread could have stolen the task, and you'll have to wait until the joined task is done before continuing.
   * The task you call join() on might still be in the queue (not stolen). In this case, the thread calling join() will execute the joined task.
+* **RecursiveAction class:**
+If you need to create a ForkJoinTask that **does not return a result**, then you should **subclass RecursiveAction**. **RecursiveAction extends ForkJoinTask** and has a **single abstract compute method** that you must implement:
+```java
+protected abstract void compute();
+```
+Example: 
+```java
+import java.util.concurrent.RecursiveAction;
+import java.util.concurrent.ThreadLocalRandom;
+
+public class RandomInitRecursiveAction extends RecursiveAction {
+	private static final int THRESHOLD = 10000;
+	private int[] data;
+	private int start;
+	private int end;
+
+	public RandomInitRecursiveAction(int[] data, int start, int end) {
+		this.data = data;
+		this.start = start; // where does our section begin at?
+		this.end = end; // how large is this section?
+	}
+
+	@Override
+	protected void compute() {
+		if (end - start <= THRESHOLD) { // is it a manageable amount of work?
+		// do the task
+			for (int i = start; i < end; i++) {
+				data[i] = ThreadLocalRandom.current().nextInt();
+			}
+		} else { // task too big, split it
+			int halfWay = ((end - start) / 2) + start;
+			RandomInitRecursiveAction a1 = new RandomInitRecursiveAction(data,
+					start, halfWay);
+			a1.fork(); // queue left half of task
+			RandomInitRecursiveAction a2 = new RandomInitRecursiveAction(data,
+					halfWay, end);
+			a2.compute(); // work on right half of task
+			a1.join(); // wait for queued task to be complete
+		}
+	}
+}
+```

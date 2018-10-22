@@ -21,5 +21,21 @@ With the Fork-Join Framework,** each thread** in the ForkJoinPool **has a queue*
 in the current thread's task queue.
 The fork() method places a ForkJoinTask in the current thread's task queue. A normal thread does not have a queue of tasks—only the specialized threads in a ForkJoinPool do. This means that you can't call fork() unless you are within a ForkJoinTask that is being executed by a ForkJoinPool.
 Initially, only a single thread in a ForkJoinPool will be busy when you submit a task. That thread will begin to **subdivide the tasks into smaller tasks**. Each time a task is **subdivided into two subtasks, you fork (or queue) the first task and compute the second task**. In the event you need to subdivide a task into more than two subtasks, **each time you split a task, you would fork every new subtask except one (which would be computed)**.
+
+```java
+class ForkJoinPaintTask {
+	compute() {
+		if (isFenceSectionSmall()) { // is it a manageable amount of work?
+			paintFenceSection(); // do the task
+		} else { // task too big, split it
+			ForkJoinPaintTask leftHalf = getLeftHalfOfFence();
+			leftHalf.fork(); // queue left half of task
+			ForkJoinPaintTask rightHalf = getRightHalfOfFence();
+			rightHalf.compute(); // work on right half of task
+			leftHalf.join(); // wait for queued task to be complete
+		}
+	}
+}
+```
 * **Work Stealing**:
 The call to fork() is placed before the call to compute() or join().A key feature of the Fork-Join Framework is work stealing. Work stealing is how the other threads in a ForkJoinPool will obtain tasks.The nonbusy threads in a ForkJoinPool will attempt to steal the oldest (and therefore largest) task from any Fork-Join thread with queued tasks.In order to finish executing the Fork-Join task as soon as possible, the threads that finish their portions of the work first will start to steal work from the slower threads—this way, you will be able to keep all of the CPU involved.Subdividing the tasks is extra work—if you do it too much, you might hurt performance. Subdivide your tasks enough to keep all CPUs busy, but not more than is needed.

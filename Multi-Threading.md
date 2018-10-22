@@ -87,3 +87,5 @@ public class RandomInitRecursiveAction extends RecursiveAction {
 	}
 }
 ```
+* **invokeAll method:**
+Sometimes, you will see one of the **invokeAll methods from the ForkJoinTask class used in place of the fork/compute/join method combination**. The invokeAll methods are convenience methods that can save some typing. Using them will also help you avoid bugs! The **first task passed to invokeAll will be executed (compute is called), and all additional tasks will be forked and joined**.

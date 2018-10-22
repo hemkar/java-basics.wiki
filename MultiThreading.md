@@ -39,3 +39,9 @@ class ForkJoinPaintTask {
 ```
 * **Work Stealing**:
 The call to fork() is placed before the call to compute() or join().A key feature of the Fork-Join Framework is work stealing. Work stealing is how the other threads in a ForkJoinPool will obtain tasks.The nonbusy threads in a ForkJoinPool will attempt to steal the oldest (and therefore largest) task from any Fork-Join thread with queued tasks.In order to finish executing the Fork-Join task as soon as possible, the threads that finish their portions of the work first will start to steal work from the slower threads—this way, you will be able to keep all of the CPU involved.Subdividing the tasks is extra work—if you do it too much, you might hurt performance. Subdivide your tasks enough to keep all CPUs busy, but not more than is needed.
+
+* **Join Method:**
+After calling join() below things can happen.
+  * The task you call join() on might already be done. Remember you are calling join() on a task that already had fork() called. The task might have been stolen and completed by another thread. In this case, calling join() just verifies the task is complete and you can continue on.
+  * The task you call join() on might be in the middle of being processed. Another thread could have stolen the task, and you'll have to wait until the joined task is done before continuing.
+  * The task you call join() on might still be in the queue (not stolen). In this case, the thread calling join() will execute the joined task.

@@ -13,4 +13,11 @@ ForkJoinPool fjPool = new ForkJoinPool();
 The **no-arg ForkJoinPool constructor** creates an instance that will use the **Runtime.availableProcessors() method** to determine the level of parallelism. The level of parallelism determines the number of threads that will be used by the ForkJoinPool.There is also a ForkJoinPool(int parallelism) constructor that allows you to override the number of threads that will be used.
 
 * **ForkJoinTask**
-With the Fork-Join Framework, a java.util.concurrent.ForkJoinTask instance is created to represent the task that should be accomplished. This is different from other executor services that primarily used either Runnable or Callable.
+With the Fork-Join Framework, a java.util.concurrent.ForkJoinTask instance is created to represent the task that should be accomplished. This is different from other executor services that primarily used either Runnable or Callable. Important methods of ForkJoinTask: **compute(), fork(), and join()**
+A ForkJoinTask subclass is where you will perform most of the work involved in completing a Fork-Join task. ForkJoinTask is an abstract base class,it has two subclasses, **RecursiveTask and RecursiveAction**.
+
+* **Fork**:
+With the Fork-Join Framework,** each thread** in the ForkJoinPool **has a queue** of the tasks it is working on; this is unlike most ExecutorService implementations that have a single shared task queue.The fork() method places a ForkJoinTask
+in the current thread's task queue.
+The fork() method places a ForkJoinTask in the current thread's task queue. A normal thread does not have a queue of tasks—only the specialized threads in a ForkJoinPool do. This means that you can't call fork() unless you are within a ForkJoinTask that is being executed by a ForkJoinPool.
+Initially, only a single thread in a ForkJoinPool will be busy when you submit a task. That thread will begin to **subdivide the tasks into smaller tasks**. Each time a task is **subdivided into two subtasks, you fork (or queue) the first task and compute the second task**. In the event you need to subdivide a task into more than two subtasks, **each time you split a task, you would fork every new subtask except one (which would be computed)**.

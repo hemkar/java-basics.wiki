@@ -16,7 +16,7 @@ The **no-arg ForkJoinPool constructor** creates an instance that will use the **
 With the Fork-Join Framework, a java.util.concurrent.ForkJoinTask instance is created to represent the task that should be accomplished. This is different from other executor services that primarily used either Runnable or Callable. Important methods of ForkJoinTask: **compute(), fork(), and join()**
 A ForkJoinTask subclass is where you will perform most of the work involved in completing a Fork-Join task. ForkJoinTask is an abstract base class,it has two subclasses, **RecursiveTask and RecursiveAction**.
 
-* **Fork**:
+* **Fork method**:
 With the Fork-Join Framework,** each thread** in the ForkJoinPool **has a queue** of the tasks it is working on; this is unlike most ExecutorService implementations that have a single shared task queue.The fork() method places a ForkJoinTask
 in the current thread's task queue.
 The fork() method places a ForkJoinTask in the current thread's task queue. A normal thread does not have a queue of tasks—only the specialized threads in a ForkJoinPool do. This means that you can't call fork() unless you are within a ForkJoinTask that is being executed by a ForkJoinPool.

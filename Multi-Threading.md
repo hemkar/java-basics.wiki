@@ -89,3 +89,122 @@ public class RandomInitRecursiveAction extends RecursiveAction {
 ```
 * **invokeAll method:**
 Sometimes, you will see one of the **invokeAll methods from the ForkJoinTask class used in place of the fork/compute/join method combination**. The invokeAll methods are convenience methods that can save some typing. Using them will also help you avoid bugs! The **first task passed to invokeAll will be executed (compute is called), and all additional tasks will be forked and joined**.
+
+* **RecursiveTask:**
+if you need to create ForkJoinTask that does return some value than we should subclass RecursiveTask class.it Extends ForkJoinTask and and has only one abstract method that we need to implement while extending RecursiveTask.
+```java
+protected abstract V compute();
+```
+The following example will find the position in an array with the greatest value; if duplicate values are found, the first occurrence is returned.
+```java
+import java.util.concurrent.RecursiveTask;
+
+public class FindMaxPositionRecursiveTask extends RecursiveTask<Integer> {
+	private static final int THRESHOLD = 10000;
+	private int[] data;
+	private int start;
+	private int end;
+
+	public FindMaxPositionRecursiveTask(int[] data, int start, int end) {
+		this.data = data;
+		this.start = start;
+		this.end = end;
+	}
+
+	@Override
+	protected Integer compute() { // return type matches the <generic> type
+		if (end - start <= THRESHOLD) { // is it a manageable amount of work?
+			int position = 0; // if all values are equal, return position 0
+			for (int i = start; i < end; i++) {
+				if (data[i] > data[position]) {
+					position = i;
+				}
+			}
+			return position;
+		} else { // task too big, split it
+			int halfWay = ((end - start) / 2) + start;
+			FindMaxPositionRecursiveTask t1 = new FindMaxPositionRecursiveTask(
+					data, start, halfWay);
+			t1.fork(); // queue left half of task
+			FindMaxPositionRecursiveTask t2 = new FindMaxPositionRecursiveTask(
+					data, halfWay, end);
+			int position2 = t2.compute(); // work on right half of task
+			int position1 = t1.join(); // wait for queued task to be complete
+			// out of the position in two subsection which is greater?
+			if (data[position1] > data[position2]) {
+				return position1;
+			} else if (data[position1] < data[position2]) {
+				return position2;
+			} else {
+				return position1 < position2 ? position1 : position2;
+			}
+		}
+	}
+
+}
+```
+Driver class could have code something like below:
+```java
+
+		FindMaxPositionRecursiveTask task = new FindMaxPositionRecursiveTask(
+				data, 0, data.length);
+		Integer position = fjPool.invoke(task);
+		System.out.println("Position: " + position + ", value: "
+				+ data[position]);
+	
+```
+The Fork-Join Framework is designed to have minimal overhead as long as you don't over-subdivide your tasks and the amount of work required to join results can be kept small. A good example of a task that incurs additional overhead but still benefits from Fork-Join is array sorting. When you split an array into two halves and sort each half separately, you then have to combine the two sorted arrays.
+Example:
+```java
+package com.test.serialization;
+
+import java.util.concurrent.RecursiveAction;
+
+public class SortRecursiveAction extends RecursiveAction {
+	private static final int THRESHOLD = 1000;
+	private int[] data;
+	private int start;
+	private int end;
+
+	public SortRecursiveAction(int[] data, int start, int end) {
+		this.data = data;
+		this.start = start;
+		this.end = end;
+	}
+
+	@Override
+	protected void compute() {
+		if (end - start <= THRESHOLD) {
+			Arrays.sort(data, start, end);
+		} else {
+			int halfWay = ((end - start) / 2) + start;
+			SortRecursiveAction a1 = new SortRecursiveAction(data, start,
+					halfWay);
+			SortRecursiveAction a2 = new SortRecursiveAction(data, halfWay, end);
+			invokeAll(a1, a2); // shortcut for fork() & join()
+			if (data[halfWay - 1] <= data[halfWay]) {
+				return; // already sorted
+			}
+			// merging of sorted subsections begins here
+			int[] temp = new int[end - start];
+			int s1 = start, s2 = halfWay, d = 0;
+			while (s1 < halfWay && s2 < end) {
+				if (data[s1] < data[s2]) {
+					temp[d++] = data[s1++];
+				} else if (data[s1] > data[s2]) {
+					temp[d++] = data[s2++];
+				} else {
+					temp[d++] = data[s1++];
+					temp[d++] = data[s2++];
+				}
+			}
+			if (s1 != halfWay) {
+				System.arraycopy(data, s1, temp, d, temp.length - d);
+			} else if (s2 != end) {
+				System.arraycopy(data, s2, temp, d, temp.length - d);
+			}
+			System.arraycopy(temp, 0, data, start, temp.length);
+		}
+	}
+}
+```

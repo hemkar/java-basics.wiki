@@ -7,7 +7,7 @@ package com.test.generics;
 
 class GenClass<T> {
 
-	public T obj;
+	public T obj; //Declare Object for type T
 
 	GenClass(T obj) {
 		this.obj = obj;
@@ -40,4 +40,11 @@ class Driver {
 hemkar
 java.lang.String
 ```
+T is a placeholder for the actual type that will be specified when a GenClass object is created. Thus, ob will be an object of the type passed to T.
+Instead, the compiler removes all generic type information, substituting the necessary casts, to make your code behave as if a specific version of Gen were created. Thus, there is really only one version of Gen that actually exists in your program. The process of removing generic type information is called **erasure**.
 
+**When declaring an instance of a generic type, the type argument passed to the type parameter must be a reference type. You cannot use a primitive type, such as int or char.**
+```java
+Gen<int> intOb = new Gen<int>(53); // Error, can't use primitive type
+```
+* A key point to understand about generic types is that a reference of one specific version of a generic type is not type compatible with another version of the same generic type.

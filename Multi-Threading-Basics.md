@@ -18,3 +18,14 @@ return count;
 }
 }
 ```
+
+**what is MyClass.class :** That's called a class literal. It's a special feature in the Java language that tells the compiler (who tells the JVM): Go and find me the instance of Class that represents the class called MyClass. You can also do this with the following code:
+
+```java
+public static void classMethod() throws ClassNotFoundException {
+Class cl = Class.forName("MyClass");
+synchronized (cl) {
+// do stuff
+}
+}
+```

@@ -37,3 +37,80 @@ In general, to use a semaphore, the thread that wants access to the shared resou
 **Semaphore has the two release() methods to release the lock:**
 * void release( ) //releases 1 permit
 * void release(int num) // release num permits
+
+**Example:**
+```java
+package com.test.threads;
+
+import java.util.concurrent.Semaphore;
+
+public class SemaPhoreDemo {
+	public static void main(String[] args) {
+		Semaphore sem = new Semaphore(1);
+		Shared shared = new Shared();
+		Thread1 t1= new Thread1(sem, shared);
+		Thread2 t2= new Thread2(sem, shared);
+		
+		Thread t3= new Thread(t1);
+		Thread t4= new Thread(t2);
+		t3.start();
+		t4.start();
+		
+	}
+}
+
+class Thread1 implements Runnable {
+
+	Semaphore sem;
+	Shared shared;
+
+	public Thread1(Semaphore sem, Shared shared) {
+		super();
+		this.sem = sem;
+		this.shared = shared;
+	}
+
+	@Override
+	public void run() {
+		try {
+			sem.acquire();//acquires lock
+			for (int i = 0; i < 5; i++) {
+				System.out.println(shared.i++);
+			}
+			sem.release();//releases lock
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+
+}
+
+class Thread2 implements Runnable {
+
+	Semaphore sem;
+	Shared shared;
+
+	public Thread2(Semaphore sem, Shared shared) {
+		super();
+		this.sem = sem;
+		this.shared = shared;
+	}
+
+	@Override
+	public void run() {
+		try {
+			sem.acquire();//acquires lock
+			for (int i = 0; i < 5; i++) {
+				System.out.println(shared.i--);
+			}
+			sem.release();//releases lock
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+
+}
+
+```

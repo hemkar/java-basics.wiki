@@ -114,3 +114,36 @@ class Thread2 implements Runnable {
 }
 
 ```
+Output:
+```java
+0
+1
+2
+3
+4
+5
+4
+3
+2
+1
+
+```
+
+if we define semaphore as **Semaphore sem = new Semaphore(2);**
+In that case Output will be jumbled as both thread can acquire the lock, since we have 2 lock.
+
+**Output:**
+```java
+0
+0
+-1
+-2
+-3
+-1
+-4
+-3
+-2
+-1
+
+``` 
+

@@ -234,3 +234,74 @@ First, create a CyclicBarrier object, specifying the number of threads that you 
 
 The first form waits until all the threads have reached the barrier point. The second form waits only for the period of time specified by wait. The units represented by wait are specified by tu. Both forms return a value that indicates the order that the threads arrive at the barrier point. The first thread returns a value equal to the number of threads waited
 upon minus one. The last thread returns zero.
+
+**Example:**
+```java
+package com.test.cyclicbarrier;
+
+import java.util.concurrent.BrokenBarrierException;
+import java.util.concurrent.CyclicBarrier;
+
+public class CyclciBarrierDemo {
+
+	public static void main(String[] args) {
+		CyclicBarrier cb= new CyclicBarrier(3,new myTh());
+		new cyclicBarrierThread(cb,"A");
+		new cyclicBarrierThread(cb,"B");
+		new cyclicBarrierThread(cb,"C");
+		//new cyclicBarrierThread(cb,"D");
+	}
+
+}
+
+class cyclicBarrierThread implements Runnable{
+
+	CyclicBarrier cb;
+	String s;
+	
+	public cyclicBarrierThread(CyclicBarrier cb,String s) {
+		super();
+		this.cb = cb;
+		this.s=s;
+		new Thread(this).start();
+	}
+
+	@Override
+	public void run() {
+		try {
+			System.out.println("Thraead reached"+Thread.currentThread().getName());
+			cb.await();
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (BrokenBarrierException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		/*
+		for(int i=0;i<10;i++){
+			System.out.println(this.s);
+			try {
+				System.out.println(cb.await()+" "+Thread.currentThread().getName());
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			} catch (BrokenBarrierException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+			
+		}
+	*/}
+	
+}
+
+class myTh implements Runnable{
+
+	@Override
+	public void run() {
+		System.out.println("inside myTh");
+	}
+	
+}
+```

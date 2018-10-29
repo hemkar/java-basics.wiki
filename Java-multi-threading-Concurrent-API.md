@@ -223,3 +223,14 @@ We can use CyclicBarrier in scenario when 2 or more threads has to wait at prede
 * `CyclicBarrier(int numThreads, Runnable action)`
 
 **Here, numThreads specifies the number of threads that must reach the barrier before execution continues. In the second form, action specifies a thread that will be executed when the barrier is reached.**
+
+**How to use cyclicBarrier ?** 
+First, create a CyclicBarrier object, specifying the number of threads that you will be waiting for. Next, when each thread reaches the barrier, have it **call await( ) on that object**. This will pause execution of the thread until all of the other threads also call await( ). Once the specified number of threads has reached the barrier, await( ) will return and execution will resume.
+
+**The await( ) method has the following two forms:**
+
+* `int await( ) throws InterruptedException, BrokenBarrierException`
+* `int await(long wait, TimeUnit tu) throws InterruptedException, BrokenBarrierException, TimeoutException`
+
+The first form waits until all the threads have reached the barrier point. The second form waits only for the period of time specified by wait. The units represented by wait are specified by tu. Both forms return a value that indicates the order that the threads arrive at the barrier point. The first thread returns a value equal to the number of threads waited
+upon minus one. The last thread returns zero.

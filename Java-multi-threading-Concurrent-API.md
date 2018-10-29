@@ -215,3 +215,11 @@ done..
 9
 ```
 
+### CyclicBarrier 
+We can use CyclicBarrier in scenario when 2 or more threads has to wait at predefined execution point until all threads has reached that execution point.
+**CyclicBarrier has the following two constructors:**
+
+* `CyclicBarrier(int numThreads)`
+* `CyclicBarrier(int numThreads, Runnable action)`
+
+**Here, numThreads specifies the number of threads that must reach the barrier before execution continues. In the second form, action specifies a thread that will be executed when the barrier is reached.**

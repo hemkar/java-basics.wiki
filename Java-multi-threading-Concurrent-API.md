@@ -150,17 +150,17 @@ In that case Output will be jumbled as both thread can acquire the lock, since w
 ### CountDownLatch
 Sometimes you will want a thread to wait until one or more events have occurred. To handle such a situation, the concurrent API supplies CountDownLatch. A CountDownLatch is initially created with a count of the number of events that must occur before the latch is released. Each time an event happens, the count is decremented. When the count reaches zero, the latch opens.
 
-* **Constructor and methods:**
+**Constructor and methods**
 
-* CountDownLatch(int num) **//num specifies the number of events that must occur in order for the latch to open.**
+* `CountDownLatch(int num)` **//num specifies the number of events that must occur in order for the latch to open.**
 To wait on the latch, a thread calls **await( )**, which has the forms shown here:
 
-* void await( ) throws InterruptedException  **//wait until latch is broken**
+* `void await( ) throws InterruptedException`  **//wait until latch is broken**
 
-* boolean await(long wait, TimeUnit tu) throws InterruptedException **//wait for particular time.It returns false if the time limit is reached and true if the countdown reaches zero.**
+* `boolean await(long wait, TimeUnit tu)` throws InterruptedException **//wait for particular time.It returns false if the time limit is reached and true if the countdown reaches zero.**
 
 * To signal an event, call the **countDown( )** method, shown next:
 
-**void countDown( )** //**decrements the count associated with the invoking object**
+**`void countDown( )`** //**decrements the count associated with the invoking object**
 
 

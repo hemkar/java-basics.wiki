@@ -16,7 +16,7 @@ Key features of java.util.concurrent.
 * **Phaser**: Synchronizes threads that advance through multiple phases of an operation.
 
 **java.util.concurrent.atomic**:
-It provides a means of efficiently updating the value of a variable without the use of locks.This is accomplished through the use of classes, such as **AtomicInteger** and **AtomicLong** and methods, such as compareAndSet( ), decrementAndGet(), and getAndSet( ). 
+It provides a means of efficiently updating the value of a variable without the use of locks.This is accomplished through the use of classes, such as **AtomicInteger** and **AtomicLong** and methods, such as **compareAndSet( )**, **decrementAndGet()**, and **getAndSet( )**. 
 
 **java.util.concurrent.locks**:
 At the core of this alternative is the Lock interface, which defines the basic mechanism used to acquire and relinquish access to an object. The key methods are lock( ), tryLock( ), and unlock( ).

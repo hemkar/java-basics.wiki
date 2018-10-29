@@ -157,10 +157,61 @@ To wait on the latch, a thread calls **await( )**, which has the forms shown her
 
 * `void await( ) throws InterruptedException`  **//wait until latch is broken**
 
-* `boolean await(long wait, TimeUnit tu)` throws InterruptedException **//wait for particular time.It returns false if the time limit is reached and true if the countdown reaches zero.**
+* `boolean await(long wait, TimeUnit tu) throws InterruptedException` **//wait for particular time.It returns false if the time limit is reached and true if the countdown reaches zero.**
 
 * To signal an event, call the **countDown( )** method, shown next:
 
 **`void countDown( )`** //**decrements the count associated with the invoking object**
 
+**Example:**
+```java
+package com.test.countdownlatch;
+
+import java.util.concurrent.CountDownLatch;
+
+
+public class CounDownLatchDemo {
+
+	public static void main(String[] args) throws InterruptedException {
+		CountDownLatch cl= new CountDownLatch(5);
+		Thread t= new Thread(new myThread(cl));
+		t.start();
+		cl.await();
+		System.out.println("done..");
+	}
+}
+
+class myThread implements Runnable {
+
+	CountDownLatch cl;
+
+	public myThread(CountDownLatch cl) {
+		super();
+		this.cl = cl;
+	}
+
+	@Override
+	public void run() {
+		for (int i = 0; i < 10; i++) {
+			System.out.println(i);
+			cl.countDown();
+		}
+	}
+
+}
+```
+**OutPut:**
+```java
+0
+1
+2
+3
+4
+5
+6
+done..
+7
+8
+9
+```
 

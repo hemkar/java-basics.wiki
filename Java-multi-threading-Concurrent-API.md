@@ -305,3 +305,4 @@ class myTh implements Runnable{
 	
 }
 ```
+**A CyclicBarrier can be reused because it will release waiting threads each time the specified number of threads calls await( ).**

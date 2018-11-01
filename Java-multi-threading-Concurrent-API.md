@@ -249,7 +249,10 @@ public class CyclciBarrierDemo {
 		new cyclicBarrierThread(cb,"A");
 		new cyclicBarrierThread(cb,"B");
 		new cyclicBarrierThread(cb,"C");
-		//new cyclicBarrierThread(cb,"D");
+		new cyclicBarrierThread(cb,"D");
+		new cyclicBarrierThread(cb,"E");
+		new cyclicBarrierThread(cb,"F");
+		new cyclicBarrierThread(cb,"G");
 	}
 
 }
@@ -278,21 +281,8 @@ class cyclicBarrierThread implements Runnable{
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		/*
-		for(int i=0;i<10;i++){
-			System.out.println(this.s);
-			try {
-				System.out.println(cb.await()+" "+Thread.currentThread().getName());
-			} catch (InterruptedException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			} catch (BrokenBarrierException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-			
-		}
-	*/}
+		
+	}
 	
 }
 
@@ -304,5 +294,20 @@ class myTh implements Runnable{
 	}
 	
 }
+
 ```
 **A CyclicBarrier can be reused because it will release waiting threads each time the specified number of threads calls await( ).**
+
+**OUTPUT:**
+```java
+Thraead reached Thread-1
+Thraead reached Thread-2
+Thraead reached Thread-3
+inside myTh
+Thraead reached Thread-0
+Thraead reached Thread-5
+Thraead reached Thread-4
+inside myTh
+Thraead reached Thread-6
+
+```

@@ -309,5 +309,98 @@ Thraead reached Thread-5
 Thraead reached Thread-4
 inside myTh
 Thraead reached Thread-6
+```
+
+### Exchanger
+The operation of an Exchanger is astoundingly simple: it simply waits until two separate threads call its exchange( ) method.For example, one thread might prepare a buffer for receiving information over a network connection. Another thread might fill that buffer with the information from the connection. The two threads work together so that each time a new buffer is needed, an exchange is made.
+
+Exchanger is a generic class that is declared as shown here:
+Exchanger<V>
+
+The only method defined by Exchanger is exchange( ), which has the two forms shown here:
+`V exchange(V objRef) throws InterruptedException`
+`V exchange(V objRef, long wait, TimeUnit tu) throws InterruptedException, TimeoutException`
+
+Here, objRef is a reference to the data to exchange.The
+key point about exchange( ) is that it won’t succeed until it has been called on the same Exchanger object by two separate threads.
+
+```java
+package com.test.exchanger.demo;
+
+import java.util.concurrent.Exchanger;
+
+public class ExchangerDemo {
+
+	public static void main(String[] args) {
+		Exchanger<String> exchange = new Exchanger<>();
+		new MakeString(exchange);
+		new UseString(exchange);
+
+	}
+}
+
+class MakeString implements Runnable {
+
+	Exchanger<String> exc;
+	String s = new String();
+
+	public MakeString(Exchanger<String> exc) {
+		super();
+		this.exc = exc;
+		new Thread(this).start();
+	}
+
+	@Override
+	public void run() {
+
+		char c = 'A';
+		for (int i = 0; i < 4; i++) {
+
+			for (int j = 0; j < 3; j++) {
+				s +=(c++);
+			}
+			try {
+				s=exc.exchange(s);
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}		}
+	}
+
+}
+
+class UseString implements Runnable {
+
+	Exchanger<String> exc;
+	String s = new String();
+
+	public UseString(Exchanger<String> exc) {
+		super();
+		this.exc = exc;
+		new Thread(this).start();
+	}
+
+	@Override
+	public void run() {
+
+		for (int i = 0; i < 4; i++) {
+			try {
+				System.out.println(exc.exchange(new String()));
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		}
+	}
+
+}
+
+```
+**OUTPUT:**
+```java
+ABC
+DEF
+GHI
+JKL
 
 ```

@@ -161,7 +161,7 @@ To wait on the latch, a thread calls **await( )**, which has the forms shown her
 
 * To signal an event, call the **countDown( )** method, shown next:
 
-**`void countDown( )`** //**decrements the count associated with the invoking object**
+ **`void countDown( )`** //**decrements the count associated with the invoking object**
 
 **Example:**
 ```java

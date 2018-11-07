@@ -28,7 +28,7 @@ In general, to use a semaphore, the thread that wants access to the shared resou
 * Semaphore(int **num**)
 * Semaphore(int **num**, boolean **how**)
 
-**num** specifies how many threads can access shared resource at a time and if **how **is true it means longest waiting thread will get chance to acquire the lock.
+**num** specifies how many threads can access shared resource at a time and if **how** is true it means longest waiting thread will get chance to acquire the lock.
 
 **Semaphore has the two acquire() methods to acquire the lock:**
 * void acquire( ) throws InterruptedException //acquires 1 permit

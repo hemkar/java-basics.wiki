@@ -1,6 +1,6 @@
 ## **ConcurrentHashMap putifAbsent example in Java**
 
-ConcurrentHashMap examples are similar to Hashtable examples, we have seen earlier,  but worth knowing is the use of **putIfAbsent() method**. Many times we need to insert entry into Map if it's not present already, and we wrote following kind of code:
+ConcurrentHashMap are similar to Hashtable ,but worth knowing is the use of **putIfAbsent() method**. Many times we need to insert entry into Map if it's not present already, and we wrote following kind of code:
 ```java
 synchronized(map){
   if (map.get(key) == null){

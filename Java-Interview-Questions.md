@@ -113,3 +113,16 @@ Composition and Aggregation are types of associations. They are very closely rel
   }
 }
 ```
+
+**Composition:** the object only exists, or only makes sense inside the other, as a part of the other. Ex: People – heart. You don’t create a heart and then passes it to a person.
+```java
+// code example for composition:
+// create own HttpListener and RequestProcessor
+public class WebServer {
+  private HttpListener listener;
+  private RequestProcessor processor;
+  public WebServer() {
+    this.listener = new HttpListener(80);
+    this.processor = new RequestProcessor(“/www/root”);
+  }
+```

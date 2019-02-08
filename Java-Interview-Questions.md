@@ -101,9 +101,10 @@ Composition and Aggregation are types of associations. They are very closely rel
 
 **Aggregation**: the object exists outside the other, is created outside, so it is passed as an argument (for example) to the construtor. Ex: People – car. The car is created in a different context and then becomes a person property.
 
+```java
 // code example for Aggregation:
 // reference existing HttpListener and RequestProcessor
-```java public class WebServer {
+ public class WebServer {
   private HttpListener listener;
   private RequestProcessor processor;
   public WebServer(HttpListener listener, RequestProcessor processor) {

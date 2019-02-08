@@ -96,3 +96,18 @@ void doStuff4(int x...) { } // bad syntax
 void doStuff5(int... x, char... y) { } // too many var-args
 void doStuff6(String... s, byte b) { } // var-arg must be last
 ```
+## Aggregation versus Composition
+Composition and Aggregation are types of associations. They are very closely related and in terms of programming there does not appear much difference. I will try to explain the difference between these two by java code examples
+
+**Aggregation**: the object exists outside the other, is created outside, so it is passed as an argument (for example) to the construtor. Ex: People – car. The car is created in a different context and then becomes a person property.
+
+`// code example for Aggregation:`
+`// reference existing HttpListener and RequestProcessor`
+`public class WebServer {`
+  `private HttpListener listener;`
+  `private RequestProcessor processor;`
+  `public WebServer(HttpListener listener, RequestProcessor processor) {`
+    `this.listener = listener;`
+    `this.processor = processor;`
+  `}`
+`}`

@@ -29,3 +29,4 @@ synchronized (cl) {
 }
 }
 ```
+For volatile variables refer : [this link](http://tutorials.jenkov.com/java-concurrency/volatile.html)

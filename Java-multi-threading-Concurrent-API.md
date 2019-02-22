@@ -404,3 +404,123 @@ GHI
 JKL
 
 ```
+
+## Callable and Future
+Callable interface represents a thread that returns a value. An application can use Callable objects to compute results that are then returned to the invoking thread.
+
+Callable is a generic interface that is defined like this:
+
+```java interface Callable<V>```
+
+V indicates the type of data returned by the task. Callable defines only one method,
+call( ), which is shown here:
+
+```java V call( ) throws Exception ```
+
+A Callable task is executed by an ExecutorService, by calling its **submit( )** method. There are **three forms of submit( )**, but only one is used to execute a Callable. It is shown here:
+
+```java <T> Future<T> submit(Callable<T> task)```
+Here, task is the Callable object that will be executed in its own thread. The result is returned through an object of type **Future**.
+
+Future is a generic interface that represents the value that will be returned by a Callable object. Because this value is obtained at some future time, the name Future is appropriate.Future is defined like this:
+
+```java interface Future<V>``` Here, V specifies the type of the result.
+
+To obtain the returned value, you will call Future’s get( ) method, which has these two forms:
+
+```java 
+V get( ) throws InterruptedException, ExecutionException
+V get(long wait, TimeUnit tu) throws InterruptedException, ExecutionException, TimeoutException
+```
+
+The first form waits for the result indefinitely. The second form allows you to specify a timeout period in wait. The units of wait are passed in tu, which is an **object of the TimeUnit enumeration**,
+
+following program illustrates Callable and Future by creating three tasks that perform three different computations.
+
+```java
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+
+class CallableDemo {
+	public static void main(String args[]) {
+		ExecutorService es = Executors.newFixedThreadPool(3);
+		Future<Integer> f;
+		Future<Double> f2;
+		Future<Integer> f3;
+		System.out.println("Starting");
+		f = es.submit(new Sum(10));
+		f2 = es.submit(new Hypot(3, 4));
+		f3 = es.submit(new Factorial(5));
+		try {
+			System.out.println(f.get());
+			System.out.println(f2.get());
+			System.out.println(f3.get());
+		} catch (InterruptedException exc) {
+			System.out.println(exc);
+		} catch (ExecutionException exc) {
+			System.out.println(exc);
+		}
+		es.shutdown();
+		System.out.println("Done");
+	}
+}
+
+// Following are three computational threads.
+class Sum implements Callable<Integer> {
+	int stop;
+
+	Sum(int v) {
+		stop = v;
+	}
+
+	public Integer call() {
+		int sum = 0;
+		for (int i = 1; i <= stop; i++) {
+			sum += i;
+		}
+		return sum;
+	}
+}
+
+class Hypot implements Callable<Double> {
+	double side1, side2;
+
+	Hypot(double s1, double s2) {
+		side1 = s1;
+		side2 = s2;
+	}
+
+	public Double call() {
+		return Math.sqrt((side1 * side1) + (side2 * side2));
+	}
+}
+
+class Factorial implements Callable<Integer> {
+	int stop;
+
+	Factorial(int v) {
+		stop = v;
+	}
+
+	public Integer call() {
+		int fact = 1;
+		for (int i = 2; i <= stop; i++) {
+			fact *= i;
+		}
+		return fact;
+	}
+
+}
+
+```
+**Output:**
+```java
+Starting
+55
+5.0
+120
+Done
+```

@@ -9,3 +9,9 @@ https://medium.com/@neil.wilston123/why-java-is-platform-independent-1d82c2249a6
 * Difference between ArrayList and HashSet in Java?
 
 [https://www.java67.com/2012/07/difference-between-arraylist-hashset-in-java.html](https://www.java67.com/2012/07/difference-between-arraylist-hashset-in-java.html)
+
+* What is double checked locking in Singleton?
+
+[https://www.baeldung.com/java-singleton-double-checked-locking](https://www.baeldung.com/java-singleton-double-checked-locking)
+
+[https://dzone.com/articles/java-singletons-using-enum](https://dzone.com/articles/java-singletons-using-enum)

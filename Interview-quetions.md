@@ -45,3 +45,7 @@ https://stackoverflow.com/questions/1035008/what-is-the-difference-between-set-a
 * Difference between ArrayList and Vector in Java ?
 
 [https://stackoverflow.com/questions/2986296/what-are-the-differences-between-arraylist-and-vector](https://stackoverflow.com/questions/2986296/what-are-the-differences-between-arraylist-and-vector)
+
+* Difference between Hashtable and ConcurrentHashMap in Java?
+
+https://stackoverflow.com/questions/12646404/concurrenthashmap-and-hashtable-in-java

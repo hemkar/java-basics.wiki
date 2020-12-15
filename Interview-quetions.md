@@ -71,3 +71,7 @@ https://www.java67.com/2012/12/difference-between-arraylist-vs-LinkedList-java.h
 * When do you use Runnable vs Thread in Java?
 
 https://stackoverflow.com/questions/541487/implements-runnable-vs-extends-thread-in-java
+
+* What is Enum in java.
+
+https://www.java67.com/2012/10/java-enum-concepts-and-fundamentals.html

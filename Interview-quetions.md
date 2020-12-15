@@ -15,3 +15,11 @@ https://medium.com/@neil.wilston123/why-java-is-platform-independent-1d82c2249a6
 [https://www.baeldung.com/java-singleton-double-checked-locking](https://www.baeldung.com/java-singleton-double-checked-locking)
 
 [https://dzone.com/articles/java-singletons-using-enum](https://dzone.com/articles/java-singletons-using-enum)
+
+* When to use the volatile variable in Java ?
+
+[https://www.baeldung.com/java-volatile](https://www.baeldung.com/java-volatile)
+
+* When to use a transient variable in Java ?
+
+[https://www.java67.com/2012/08/what-is-transient-variable-in-java.html](https://www.java67.com/2012/08/what-is-transient-variable-in-java.html)

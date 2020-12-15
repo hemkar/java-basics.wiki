@@ -32,3 +32,8 @@ https://medium.com/@neil.wilston123/why-java-is-platform-independent-1d82c2249a6
 * Can we override the private method in Java?
 
 https://www.java67.com/2013/08/can-we-override-private-method-in-java-inner-class.html
+
+* Difference between Hashtable and HashMap in Java?
+
+https://javarevisited.blogspot.com/2010/10/difference-between-hashmap-and.html#axzz53B6SD769
+https://stackoverflow.com/questions/40471/what-are-the-differences-between-a-hashmap-and-a-hashtable-in-java

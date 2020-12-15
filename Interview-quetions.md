@@ -23,3 +23,12 @@ https://medium.com/@neil.wilston123/why-java-is-platform-independent-1d82c2249a6
 * When to use a transient variable in Java ?
 
 [https://www.java67.com/2012/08/what-is-transient-variable-in-java.html](https://www.java67.com/2012/08/what-is-transient-variable-in-java.html)
+
+* Difference between Serializable and Externalizable in Java?
+
+[https://www.youtube.com/watch?v=z_DMLdnIlgQ](https://www.youtube.com/watch?v=z_DMLdnIlgQ)
+[https://stackoverflow.com/questions/817853/what-is-the-difference-between-serializable-and-externalizable-in-java](https://stackoverflow.com/questions/817853/what-is-the-difference-between-serializable-and-externalizable-in-java)
+
+* Can we override the private method in Java?
+
+https://www.java67.com/2013/08/can-we-override-private-method-in-java-inner-class.html

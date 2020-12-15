@@ -37,3 +37,7 @@ https://www.java67.com/2013/08/can-we-override-private-method-in-java-inner-clas
 
 https://javarevisited.blogspot.com/2010/10/difference-between-hashmap-and.html#axzz53B6SD769
 https://stackoverflow.com/questions/40471/what-are-the-differences-between-a-hashmap-and-a-hashtable-in-java
+
+* Difference between Listand Set in Java?
+
+https://stackoverflow.com/questions/1035008/what-is-the-difference-between-set-and-list

@@ -50,3 +50,24 @@ https://stackoverflow.com/questions/1035008/what-is-the-difference-between-set-a
 
 https://stackoverflow.com/questions/12646404/concurrenthashmap-and-hashtable-in-java
 https://javarevisited.blogspot.com/2017/08/top-10-java-concurrenthashmap-interview.html#axzz50U9xyqbo
+
+
+* Difference between wait and sleep in Java?
+
+https://www.java67.com/2012/08/what-are-difference-between-wait-and.html
+
+* Why you override hashcode, along with equals() in Java? 
+
+https://javarevisited.blogspot.com/2015/01/why-override-equals-hashcode-or-tostring-java.html#axzz55oDxm8vv
+
+* What is the load factor of HashMap means?
+
+https://www.java67.com/2017/08/top-10-java-hashmap-interview-questions.html
+
+* Difference between ArrayList and LinkedList in Java?
+
+https://www.java67.com/2012/12/difference-between-arraylist-vs-LinkedList-java.html
+
+* When do you use Runnable vs Thread in Java?
+
+https://stackoverflow.com/questions/541487/implements-runnable-vs-extends-thread-in-java

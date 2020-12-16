@@ -103,4 +103,13 @@ https://www.youtube.com/watch?v=AuKbEkrUpZk
 https://www.youtube.com/watch?v=Rh-eb1t1T40
 
 * Difference between interface and abstract class in Java?
+
 https://www.youtube.com/watch?v=nsZb0FctHJ4
+
+* Difference between interface and abstract class in Java?
+
+https://www.java67.com/2012/09/dom-vs-sax-parser-in-java-xml-parsing.html
+
+* Difference between fail-safe and fail-fast iterators in Java?
+
+https://www.java67.com/2015/06/what-is-fail-safe-and-fail-fast-iterator-in-java.html

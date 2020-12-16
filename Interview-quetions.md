@@ -113,3 +113,42 @@ https://www.java67.com/2012/09/dom-vs-sax-parser-in-java-xml-parsing.html
 * Difference between fail-safe and fail-fast iterators in Java?
 
 https://www.java67.com/2015/06/what-is-fail-safe-and-fail-fast-iterator-in-java.html
+
+What is IdentityHashMap in Java?
+
+https://www.java67.com/2016/09/difference-between-identityhashmap-weakhashmap-enummap-in-java.html
+
+* What is the String pool in Java? 
+
+https://javarevisited.blogspot.com/2016/07/difference-in-string-pool-between-java6-java7.html#axzz4pGGwsyna
+https://www.baeldung.com/java-string-pool
+
+* Can a Serializable class contains a non-serializable field in Java?
+
+https://stackoverflow.com/questions/11000975/are-static-variables-serialized-in-serialization-process
+https://javarevisited.blogspot.com/2016/09/how-to-serialize-object-in-java-serialization-example.html#axzz6gmUkqBsY
+
+* Difference between this and super in Java?
+
+https://www.java67.com/2013/06/difference-between-this-and-super-keyword-java.html
+
+* Difference between Comparator and Comparable in Java?
+
+https://www.java67.com/2013/08/difference-between-comparator-and-comparable-in-java-interface-sorting.html
+https://www.youtube.com/watch?v=oAp4GYprVHM
+
+* Why wait and notify method are declared in Object class in Java?
+
+https://javarevisited.blogspot.com/2012/02/why-wait-notify-and-notifyall-is.html#axzz6gmUkqBsY
+
+* Why Java doesn’t support multiple inheritances?
+
+https://javarevisited.blogspot.com/2011/07/why-multiple-inheritances-are-not.html#axzz6gmUkqBsY
+
+* Difference between checked and unchecked Exception in Java?
+
+https://javarevisited.blogspot.com/2011/12/checked-vs-unchecked-exception-in-java.html#axzz6gmUkqBsY
+
+* Difference between checked and unchecked Exception in Java?
+
+https://www.java67.com/2012/12/difference-between-error-vs-exception.html

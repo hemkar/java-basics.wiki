@@ -94,3 +94,13 @@ https://www.baeldung.com/java-string-builder-string-buffer
 * Can we override static method in Java?
 
 https://www.java67.com/2012/08/can-we-override-static-method-in-java.html
+https://stackoverflow.com/questions/16313649/what-is-method-hiding-in-java-even-the-javadoc-explanation-is-confusing
+https://www.youtube.com/watch?v=LW_2HYQx3q8
+
+* How java constructor call works in parent and child ?
+
+https://www.youtube.com/watch?v=AuKbEkrUpZk
+https://www.youtube.com/watch?v=Rh-eb1t1T40
+
+* Difference between interface and abstract class in Java?
+https://www.youtube.com/watch?v=nsZb0FctHJ4

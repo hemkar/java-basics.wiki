@@ -75,6 +75,7 @@ https://stackoverflow.com/questions/541487/implements-runnable-vs-extends-thread
 * What is Enum in java.
 
 https://www.java67.com/2012/10/java-enum-concepts-and-fundamentals.html
+https://www.baeldung.com/java-extending-enums
 
 How does Autoboxing of Integer work in Java?
 
@@ -85,3 +86,11 @@ Difference between method overloading and overriding in Java?
 https://www.youtube.com/watch?v=4HJUX_BQgGI
 https://www.youtube.com/watch?v=O4CzZUk0VbQ
 https://www.youtube.com/watch?v=3xsRywYBfVU
+
+* Difference between StringBuilder and StringBuffer in Java?
+
+https://www.baeldung.com/java-string-builder-string-buffer
+
+* Can we override static method in Java?
+
+https://www.java67.com/2012/08/can-we-override-static-method-in-java.html

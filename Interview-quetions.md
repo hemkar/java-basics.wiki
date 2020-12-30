@@ -162,3 +162,16 @@ https://www.java67.com/2012/12/difference-between-error-vs-exception.html
 * composition vs inheritance
 
 https://www.baeldung.com/java-inheritance-composition
+
+* primitive class and wrapper class in java
+
+https://www.baeldung.com/java-wrapper-classes
+https://www.baeldung.com/java-primitive-conversions
+
+* java.lang.System class in java
+
+https://www.baeldung.com/java-lang-system
+
+* TypeCasting in java
+
+https://www.baeldung.com/java-type-casting

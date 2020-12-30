@@ -20,6 +20,8 @@ https://medium.com/@neil.wilston123/why-java-is-platform-independent-1d82c2249a6
 
 [https://www.baeldung.com/java-volatile](https://www.baeldung.com/java-volatile)
 
+https://www.youtube.com/watch?v=oY14UyP61F8   *****
+
 * When to use a transient variable in Java ?
 
 [https://www.java67.com/2012/08/what-is-transient-variable-in-java.html](https://www.java67.com/2012/08/what-is-transient-variable-in-java.html)
@@ -51,6 +53,10 @@ https://stackoverflow.com/questions/1035008/what-is-the-difference-between-set-a
 https://stackoverflow.com/questions/12646404/concurrenthashmap-and-hashtable-in-java
 https://javarevisited.blogspot.com/2017/08/top-10-java-concurrenthashmap-interview.html#axzz50U9xyqbo
 
+* Java memory model.
+
+https://www.youtube.com/watch?v=LCSqZyjBwWA
+https://www.youtube.com/watch?v=Z4hMFBvCDV4
 
 * Difference between wait and sleep in Java?
 
@@ -152,3 +158,7 @@ https://javarevisited.blogspot.com/2011/12/checked-vs-unchecked-exception-in-jav
 * Difference between checked and unchecked Exception in Java?
 
 https://www.java67.com/2012/12/difference-between-error-vs-exception.html
+
+* composition vs inheritance
+
+https://www.baeldung.com/java-inheritance-composition

@@ -175,3 +175,7 @@ https://www.baeldung.com/java-lang-system
 * TypeCasting in java
 
 https://www.baeldung.com/java-type-casting
+
+* finalize method in java
+
+https://www.baeldung.com/java-finalize
